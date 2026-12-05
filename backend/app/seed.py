@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from app.burn_attribution.fixture import build_fr007_doc
+
 SEED_ROWS: dict[str, list[dict[str, Any]]] = {
     "watchtower_reg": [{'id': 1,
   'status': '待启用',
@@ -704,5 +706,7 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
   '经办人': '赵分险',
   '登记日期': '2026-09-07',
   '备注说明': '对应FR-002过火区域恢复',
-  '_cross_refs': {'rehab_plan': [3], 'burn_area': [3]}}]
+  '_cross_refs': {'rehab_plan': [3], 'burn_area': [3]}}],
+    # 过火评估归属定位与接手补报专席的 FR-007 跨年重名情景（单文档聚合）。
+    "burn_attribution_workflow": [{'id': 1, 'doc': build_fr007_doc()}]
 }

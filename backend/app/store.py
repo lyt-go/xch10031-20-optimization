@@ -10,6 +10,11 @@ import sqlite3
 from app.seed import SEED_ROWS
 
 
+# 专席领域的单文档聚合存储键：复用 modules 表的事务与 JSON 持久化，
+# 但它不是通用资源模块，不进概览看板/健康计数，也不在 SERVICES 注册表中。
+INTERNAL_STORE_KEYS = {"burn_attribution_workflow"}
+
+
 class Store:
     def __init__(self):
         self.path = Path(os.environ.get("WORKBENCH_DB", "runtime/workbench.sqlite3"))
@@ -53,7 +58,7 @@ class Store:
         return json.loads(row[0]) if row else []
 
     def module_names(self):
-        return sorted(SEED_ROWS)
+        return sorted(name for name in SEED_ROWS if name not in INTERNAL_STORE_KEYS)
 
     def rows(self, module):
         active = self.active.get()
@@ -72,6 +77,8 @@ class Store:
             for key, encoded in db.execute(
                 "SELECT name, records FROM modules ORDER BY name"
             ):
+                if key in INTERNAL_STORE_KEYS:
+                    continue
                 rows = json.loads(encoded)
                 modules.append(
                     dict(

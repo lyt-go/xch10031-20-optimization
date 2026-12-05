@@ -6,6 +6,9 @@
         <p class="page-desc">{{ meta.desc }}</p>
       </div>
       <div class="page-actions">
+        <RouterLink v-if="moduleKey === 'burn_area'" class="btn primary" data-testid="burn-attribution-entry" to="/burn-attribution">
+          过火归属补报专席（FR-007 跨年定位）
+        </RouterLink>
         <button class="btn primary" data-testid="open-create" type="button" @click="openCreate">
           登记{{ meta.entity }}
         </button>
